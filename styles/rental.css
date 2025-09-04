@@ -1,0 +1,337 @@
+/* Estilos específicos para página de alquiler */
+
+/* Botones de localidad */
+.localidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+
+.localidad-btn {
+  padding: 10px 20px;
+  background-color: var(--beige-andino);
+  border: 2px solid var(--ocre-andino);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  color: var(--azul-profundo);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.localidad-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: 0.5s;
+}
+
+.localidad-btn:hover {
+  background-color: var(--ocre-andino);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.localidad-btn:hover::before {
+  left: 100%;
+}
+
+.localidad-btn.active {
+  background-color: var(--azul-profundo);
+  color: white;
+  border-color: var(--azul-profundo);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.localidad-btn i {
+  margin-right: 8px;
+}
+
+/* Barra de búsqueda */
+.search-container {
+  display: flex;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+#searchInput {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid var(--beige-andino);
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+/* Vista de toggle */
+.view-toggle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.view-toggle button {
+  padding: 8px 16px;
+  margin: 0 5px;
+  border: none;
+  background-color: var(--beige-andino);
+  color: var(--azul-profundo);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-toggle button.active {
+  background-color: var(--azul-profundo);
+  color: white;
+}
+
+/* Estilos para las cards */
+.cards-list {
+  z-index: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.card-traje {
+  margin: 30px auto;
+  width: 300px;
+  height: 300px;
+  border-radius: 40px;
+  box-shadow: 5px 5px 30px 7px rgba(0,0,0,0.25), -5px -5px 30px 7px rgba(0,0,0,0.22);
+  cursor: pointer;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-traje .card_image {
+  width: inherit;
+  height: inherit;
+  border-radius: 40px;
+}
+
+.card-traje .card_image img {
+  width: inherit;
+  height: inherit;
+  border-radius: 40px;
+  object-fit: cover;
+}
+
+.card-traje .card_title {
+  text-align: center;
+  border-radius: 0px 0px 40px 40px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-size: 24px;
+  margin-top: -80px;
+  height: 40px;
+  position: relative;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+
+.card-traje .card_desc {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  background: rgba(30, 58, 138, 0.95);
+  color: white;
+  padding: 20px;
+  border-radius: 0 0 40px 40px;
+  transition: all 0.4s ease;
+  font-size: 14px;
+}
+
+.card-traje:hover {
+  transform: scale(0.95, 0.95);
+  box-shadow: 5px 5px 30px 15px rgba(0,0,0,0.25), 
+      -5px -5px 30px 15px rgba(0,0,0,0.22);
+}
+
+.card-traje:hover .card_desc {
+  bottom: 0;
+}
+
+/* Estilos para el carrito */
+.cart-container {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.cart-btn {
+  background-color: var(--verde-andino);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--rojo-intenso);
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  right: 20px;
+  top: 150px;
+  width: 350px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.cart-item-info {
+  flex: 1;
+  padding: 0 10px;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item-actions button {
+  background-color: var(--azul-profundo);
+  color: white;
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.cart-total {
+  font-weight: bold;
+  text-align: right;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid var(--azul-profundo);
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+/* Indicador de disponibilidad */
+.disponibilidad {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.disponible {
+  background-color: var(--verde-andino);
+  color: white;
+}
+
+.limitado {
+  background-color: var(--amarillo-dorado);
+  color: #333;
+}
+
+.agotado {
+  background-color: var(--rojo-intenso);
+  color: white;
+}
+
+/* Responsividad Alquiler */
+@media (max-width: 768px) {
+  .localidades {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .localidad-btn {
+    width: 80%;
+  }
+  
+  .search-container {
+    flex-direction: column;
+  }
+  
+  .cart-modal {
+    width: 90%;
+    right: 5%;
+    left: 5%;
+  }
+  
+  .card-traje {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media all and (max-width: 500px) {
+  .cards-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .card-traje {
+    width: 90%;
+    height: 250px;
+  }
+  
+  .cart-container {
+    top: 70px;
+    right: 10px;
+  }
+}

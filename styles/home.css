@@ -1,0 +1,185 @@
+/* --- HERO --- */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  margin-top: -76px;
+}
+
+.hero-section .carousel-item img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+  z-index: 1;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+  width: 80%;
+}
+
+.hero-text h1 {
+  font-size: 3.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: var(--amarillo-dorado);
+}
+
+/* Intro Section */
+.intro-section {
+  background: #fff;
+  padding: 80px 0;
+}
+
+.intro-section p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* Cards Valores */
+.feature-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.feature-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--rojo-intenso);
+  margin-bottom: 20px;
+}
+
+/* Danza */
+.dances-section {
+  background: var(--azul-profundo);
+  color: white;
+  padding: 80px 0;
+}
+
+.dance-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  height: 100%;
+}
+
+.dance-card:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.15);
+}
+
+.dance-card h4 {
+  color: var(--amarillo-dorado);
+  margin-bottom: 10px;
+}
+
+/* Testimonios */
+.testimonials-section {
+  background: var(--verde-andino);
+  color: white;
+  padding: 80px 0;
+}
+
+.testimonial-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 10px;
+  font-size: 0.95rem;
+  height: 100%;
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.testimonial-author {
+  font-weight: 600;
+  color: var(--amarillo-dorado);
+}
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/traje2.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0;
+  text-align: center;
+  color: white;
+}
+
+/* Responsividad Home */
+@media (max-width: 992px) {
+  .hero-text h1 {
+    font-size: 2.8rem;
+  }
+  
+  .hero-text h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+  
+  .hero-text h2 {
+    font-size: 1.2rem;
+  }
+  
+  .intro-section,
+  .dances-section,
+  .testimonials-section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-text .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .feature-box {
+    padding: 20px;
+  }
+}

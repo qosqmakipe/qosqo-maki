@@ -1,0 +1,121 @@
+:root {
+  --rojo-intenso: #8B0000;
+  --amarillo-dorado: #FFD966;
+  --verde-andino: #2E8B57;
+  --azul-profundo: #1E3A8A;
+  --ocre-andino: #CC7722;
+  --beige-andino: #F5DEB3;
+}
+
+body {
+  font-family: 'Poppins', 'Open Sans', sans-serif;
+  color: #333;
+  padding-top: 76px; /* Para compensar la navbar fija */
+}
+
+/* Navbar personalizada */
+.custom-navbar {
+  background: linear-gradient(135deg, var(--rojo-intenso), var(--azul-profundo)) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.custom-navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Botones personalizados */
+.btn-custom {
+  background-color: var(--amarillo-dorado);
+  color: #000;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  transition: 0.3s;
+  border: none;
+}
+
+.btn-custom:hover {
+  background-color: #e6c252;
+  transform: scale(1.05);
+}
+
+.btn-outline-custom {
+  border: 2px solid var(--amarillo-dorado);
+  color: var(--amarillo-dorado);
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  transition: 0.3s;
+  background: transparent;
+}
+
+.btn-outline-custom:hover {
+  background-color: var(--amarillo-dorado);
+  color: #000;
+}
+
+/* Secciones comunes */
+.section-title {
+  font-weight: 700;
+  color: var(--rojo-intenso);
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.section-title:after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--amarillo-dorado);
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Footer común */
+footer {
+  background: var(--rojo-intenso);
+  color: white;
+  padding: 50px 0;
+}
+
+.social-icon {
+  font-size: 1.6rem;
+  margin: 0 10px;
+  transition: 0.3s;
+  color: white;
+}
+
+.social-icon:hover {
+  color: var(--amarillo-dorado);
+  transform: translateY(-3px);
+}
+
+/* Contenedor principal */
+.main-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding: 20px;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  body {
+    padding-top: 66px;
+  }
+  
+  .main-container {
+    padding: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
